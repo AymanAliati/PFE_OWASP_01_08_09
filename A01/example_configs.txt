@@ -1,0 +1,193 @@
+# ===================================================================
+# EXEMPLES DE CONFIGURATION POUR TESTS OWASP A01
+# ===================================================================
+# AVERTISSEMENT: Utiliser SEULEMENT sur sites autorisés légalement
+# ===================================================================
+
+# -------------------------------------------------------------------
+# EXEMPLE 1: SITE WEB PUBLIC (AVEC AUTORISATION ÉCRITE OBLIGATOIRE)
+# -------------------------------------------------------------------
+# Configuration exemple
+🌐 URL de base: https://target-site.com
+📂 Endpoints sensibles: /admin /api /dashboard /wp-admin /manager
+🔍 Endpoint IDOR: /user/profile?id=
+🔢 ID utilisateur normal: 1001
+👑 ID utilisateur privilégié: 1
+🍪 Session: (laisser vide pour test non-authentifié)
+
+# Fichier target_config.txt correspondant:
+BASE_URL=https://target-site.com
+SENSITIVE_PATHS=(/admin /api /dashboard /wp-admin /manager)
+IDOR_ENDPOINT=/user/profile?id=
+USER_ID=1001
+PRIVILEGED_ID=1
+SESSION_COOKIE=
+
+# -------------------------------------------------------------------
+# EXEMPLE 2: APPLICATION WEB ENTREPRISE (INTRANET)
+# -------------------------------------------------------------------
+# Configuration exemple
+🌐 URL de base: https://intranet.company.com:8443
+📂 Endpoints sensibles: /admin /hr /finance /reports /api/v1
+🔍 Endpoint IDOR: /api/employee?id=
+🔢 ID utilisateur normal: 12345
+👑 ID utilisateur admin: 1
+🍪 Session: JSESSIONID=A1B2C3D4E5F6G7H8
+
+# Fichier target_config.txt correspondant:
+BASE_URL=https://intranet.company.com:8443
+SENSITIVE_PATHS=(/admin /hr /finance /reports /api/v1)
+IDOR_ENDPOINT=/api/employee?id=
+USER_ID=12345
+PRIVILEGED_ID=1
+SESSION_COOKIE=JSESSIONID=A1B2C3D4E5F6G7H8
+
+# -------------------------------------------------------------------
+# EXEMPLE 3: WORDPRESS SITE (AVEC PERMISSION)
+# -------------------------------------------------------------------
+# Configuration exemple
+🌐 URL de base: https://blog.example.com
+📂 Endpoints sensibles: /wp-admin /wp-content /wp-includes /xmlrpc.php
+🔍 Endpoint IDOR: /wp-admin/user-edit.php?user_id=
+🔢 ID utilisateur normal: 2
+👑 ID utilisateur admin: 1
+🍪 Session: wordpress_logged_in_12345=admin|1643760000|hash
+
+# Fichier target_config.txt correspondant:
+BASE_URL=https://blog.example.com
+SENSITIVE_PATHS=(/wp-admin /wp-content /wp-includes /xmlrpc.php)
+IDOR_ENDPOINT=/wp-admin/user-edit.php?user_id=
+USER_ID=2
+PRIVILEGED_ID=1
+SESSION_COOKIE=wordpress_logged_in_12345=admin|1643760000|hash
+
+# -------------------------------------------------------------------
+# EXEMPLE 4: API REST (DOCUMENTATION PUBLIQUE)
+# -------------------------------------------------------------------
+# Configuration exemple
+🌐 URL de base: https://api.example.com/v1
+📂 Endpoints sensibles: /users /admin /config /logs /backup
+🔍 Endpoint IDOR: /users/
+🔢 ID utilisateur normal: 1001
+👑 ID utilisateur admin: 1
+🍪 Session: Authorization=Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+# Fichier target_config.txt correspondant:
+BASE_URL=https://api.example.com/v1
+SENSITIVE_PATHS=(/users /admin /config /logs /backup)
+IDOR_ENDPOINT=/users/
+USER_ID=1001
+PRIVILEGED_ID=1
+SESSION_COOKIE=Authorization=Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+# -------------------------------------------------------------------
+# EXEMPLE 5: E-COMMERCE SITE (TEST DE PENTEST AUTORISÉ)
+# -------------------------------------------------------------------
+# Configuration exemple
+🌐 URL de base: https://shop.example.com
+📂 Endpoints sensibles: /admin /api/orders /api/customers /reports
+🔍 Endpoint IDOR: /api/orders/
+🔢 ID utilisateur normal: 1001
+👑 ID utilisateur admin: 1
+🍪 Session: session_id=abc123def456
+
+# Fichier target_config.txt correspondant:
+BASE_URL=https://shop.example.com
+SENSITIVE_PATHS=(/admin /api/orders /api/customers /reports)
+IDOR_ENDPOINT=/api/orders/
+USER_ID=1001
+PRIVILEGED_ID=1
+SESSION_COOKIE=session_id=abc123def456
+
+# -------------------------------------------------------------------
+# EXEMPLE 6: APPLICATION D'APPRENTISSAGE (LOCAL)
+# -------------------------------------------------------------------
+# Configuration pour DVWA (Damn Vulnerable Web Application)
+🌐 URL de base: http://localhost
+📂 Endpoints sensibles: /vulnerabilities /admin /api
+🔍 Endpoint IDOR: /vulnerabilities/idor/?user_id=
+🔢 ID utilisateur normal: 2
+👑 ID utilisateur admin: 1
+🍪 Session: security=low; PHPSESSID=abc123
+
+# Fichier target_config.txt correspondant:
+BASE_URL=http://localhost
+SENSITIVE_PATHS=(/vulnerabilities /admin /api)
+IDOR_ENDPOINT=/vulnerabilities/idor/?user_id=
+USER_ID=2
+PRIVILEGED_ID=1
+SESSION_COOKIE=security=low; PHPSESSID=abc123
+
+# -------------------------------------------------------------------
+# EXEMPLE 7: OWASP WEBGOAT (FORMATION)
+# -------------------------------------------------------------------
+# Configuration pour WebGoat
+🌐 URL de base: http://localhost:8080/WebGoat
+📂 Endpoints sensibles: /WebGoat/admin /WebGoat/api
+🔍 Endpoint IDOR: /WebGoat/access-control/idor-user
+🔢 ID utilisateur normal: guest
+👑 ID utilisateur admin: admin
+🍪 Session: JSESSIONID=1A2B3C4D5E6F7G8H
+
+# Fichier target_config.txt correspondant:
+BASE_URL=http://localhost:8080/WebGoat
+SENSITIVE_PATHS=(/WebGoat/admin /WebGoat/api)
+IDOR_ENDPOINT=/WebGoat/access-control/idor-user
+USER_ID=guest
+PRIVILEGED_ID=admin
+SESSION_COOKIE=JSESSIONID=1A2B3C4D5E6F7G8H
+
+# -------------------------------------------------------------------
+# ENDPOINTS COMMUNS À TESTER (selon le type de site)
+# -------------------------------------------------------------------
+
+# SITES WORDPRESS:
+# /wp-admin /wp-content /wp-includes /xmlrpc.php /wp-json
+# /wp-admin/admin-ajax.php /wp-login.php
+
+# SITES DRUPAL:
+# /admin /user /node /taxonomy /filter
+
+# SITES JOOMLA:
+# /administrator /component /index.php?option=com_
+
+# APIs REST:
+# /api/v1 /api/v2 /rest /graphql
+# /users /admin /config /logs /backup
+
+# APPLICATIONS PHP:
+# /admin.php /config.php /backup.php /download.php
+# /upload.php /includes /lib /vendor
+
+# APPLICATIONS JAVA:
+# /admin /manager /jmx-console /web-console
+# /struts /spring /api
+
+# APPLICATIONS NODE.JS:
+# /admin /api /config /logs /debug
+# /node_modules /package.json
+
+# -------------------------------------------------------------------
+# COMMANDES D'UTILISATION RAPIDE
+# -------------------------------------------------------------------
+
+# Pour tester un site web autorisé:
+./setup_a01_test.sh
+
+# Pour tester une application locale:
+./setup_a01_test.sh
+# Choix: 2 (test complet)
+
+# Pour tester uniquement les path traversal:
+./setup_a01_test.sh
+# Choix: 3
+
+# -------------------------------------------------------------------
+# IMPORTANT: LÉGAL ET ÉTHIQUE
+# -------------------------------------------------------------------
+# 1. TOUJOURS obtenir une autorisation écrite AVANT de tester
+# 2. Commencer par les environnements de formation (DVWA, WebGoat)
+# 3. Respecter les lois sur la cybersécurité de votre pays
+# 4. Signaler les vulnérabilités de manière responsable
+# 5. Ne jamais causer de dégradation de service
+# -------------------------------------------------------------------
